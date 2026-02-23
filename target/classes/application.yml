@@ -1,0 +1,44 @@
+server:
+  port: 8083
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: grant-payment-service
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: payment-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+payment:
+  ecocash:
+    merchant-code: ${ECOCASH_MERCHANT_CODE:M123}
+    api-key: ${ECOCASH_API_KEY:keyxxx}
+  innbucks:
+    api-url: ${INNBUCKS_API_URL:https://api.innbucks.co.zw}
+    device-id: ${INNBUCKS_DEVICE_ID:device-xxx}
+  paynow:
+    integration-id: ${PAYNOW_INTEGRATION_ID:1234}
+    integration-key: ${PAYNOW_INTEGRATION_KEY:key-xxx}
